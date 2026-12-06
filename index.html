@@ -723,7 +723,7 @@ window.WF_CONFIG = {
 <dialog id="privacy" class="dialog">
   <h3>Privacy</h3>
   <p>This website doesn't store any of the information you type. The quote form and the “What needs fixing?” tool only prepare a WhatsApp message on your device. Nothing is sent until you choose to send it in WhatsApp.</p>
-  <p>Fonts are loaded from Google Fonts. Your browser may remember whether you've already seen the opening animation.</p>
+  <p>Fonts are loaded from Google Fonts.</p>
   <form method="dialog"><button class="btn btn-aqua">Close</button></form>
 </dialog>
 
@@ -809,10 +809,8 @@ window.WF_CONFIG = {
   /* ---------- Intro ---------- */
   S.intro = function (onDone) {
     var el = $("#intro");
-    var seen = false;
-    try { seen = localStorage.getItem("af_intro_v1") === "1"; } catch (e) {}
-    if (!el || RM || seen) { if (el) el.remove(); onDone(); return; }
-    try { localStorage.setItem("af_intro_v1", "1"); } catch (e) {}
+    // Plays on every visit (skippable). Skipped only for reduced-motion users.
+    if (!el || RM) { if (el) el.remove(); onDone(); return; }
     document.documentElement.style.overflow = "hidden";
     var cv = $("#introCanvas"), cx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);
     var W, H, start = performance.now(), raf, finished = false;
